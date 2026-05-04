@@ -15,4 +15,18 @@ router.post("/api/items", itemActions.add);
 
 /* ************************************************************************* */
 
+// Declaration of a welcome route
+
+import sayActions from "./modules/say/sayActions";
+
+router.get("/", sayActions.sayWelcome);
+
+/* **************************************************************************** */
+
+import programActions from "./modules/program/programActions";
+
+router.get("/api/items", programActions.browse);
+
+/* ******************************************************************************** */
+
 export default router;
