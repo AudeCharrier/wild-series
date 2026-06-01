@@ -25,7 +25,7 @@ router.get("/", sayActions.sayWelcome);
 
 import programActions from "./modules/program/programActions";
 
-router.get("/api/items", programActions.browse);
+router.get("/api/programs", programActions.browse);
 
 /* ******************************************************************************** */
 
