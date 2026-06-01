@@ -1,6 +1,10 @@
 // Load the express module to create a web application
 
+import dotenv from "dotenv";
 import express from "express";
+
+// 1. Charger les variables d'environnement en premier
+dotenv.config();
 
 const app = express();
 
