@@ -40,10 +40,17 @@ import type { RequestHandler } from "express";
   }
 }; */
 
-const browse: RequestHandler = async (req, res) => {
-  const programsFromDB = await programRepository.readAll();
+const browse: RequestHandler = async (req, res, next) => {
+  try {
+    // Fetch all programs
+    const programs = await programRepository.readAll();
 
-  res.json(programsFromDB);
+    // Respond with the categories in JSON format
+    res.json(programs);
+  } catch (err) {
+    // Pass any errors to the error-handling middleware
+    next(err);
+  }
 };
 
 const read: RequestHandler = (req, res) => {

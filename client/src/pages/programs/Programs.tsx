@@ -11,34 +11,26 @@ interface Programs {
 
 function Programs() {
   const [programs, setPrograms] = useState<Programs[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchPrograms = async () => {
-      try {
-        const response = await fetch("http://localhost:3310/api/programs");
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP : ${response.status}`);
+    fetch(`${import.meta.env.VITE_API_URL}/api/programs`)
+      .then((response) => {
+        // 1. On vérifie si le serveur a répondu avec un statut 200
+        if (response.status === 200) {
+          return response.json(); // Si oui, on extrait les données JSON
         }
-        const data = await response.json();
+        // Si non, on lève une erreur pour bloquer le prochain .then
+        throw new Error(`Erreur serveur : Statut ${response.status}`);
+      })
+      .then((data: Programs[]) => {
+        // 2. On stocke les données dans le state si tout s'est bien passé
         setPrograms(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("Une erreur inconnue est survenue");
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchPrograms();
-  }, []);
-
-  if (isLoading) return <div>Chargement...</div>;
-  if (error) return <div>Erreur : {error}</div>;
+      })
+      .catch((error) => {
+        // 3. On gère l'erreur (problème de réseau ou statut différent de 200)
+        console.error("Impossible de charger les programmes :", error);
+      });
+  }, []); // Le tableau vide [] signifie que la requête ne se lance qu'une seule fois, au chargement du composant
 
   return (
     <div>
